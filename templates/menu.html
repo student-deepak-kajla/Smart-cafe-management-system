@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Cafe Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    min-height:100vh;
+    padding:40px 20px;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    font-size:3rem;
+    margin-bottom:40px;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.2);
+}
+
+.menu-container{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.95);
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    transition:0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.25);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.item-name{
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:10px;
+    color:#333;
+}
+
+.description{
+    color:#666;
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.price{
+    display:inline-block;
+    background:#ff6b6b;
+    color:white;
+    padding:8px 15px;
+    border-radius:50px;
+    font-weight:600;
+}
+
+.order-btn{
+    margin-top:15px;
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:50px;
+    background:#222;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.order-btn:hover{
+    background:#ff6b6b;
+}
+</style>
+</head>
+<body>
+
+<h1>☕ Smart Cafe Menu</h1>
+
+<div class="menu-container">
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800" alt="Coffee">
+        <div class="card-content">
+            <div class="item-name">☕ Premium Coffee</div>
+            <div class="description">
+                Freshly brewed coffee made from premium beans.
+            </div>
+            <span class="price">₹100</span>
+            <button class="order-btn">Order Now</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800" alt="Burger">
+        <div class="card-content">
+            <div class="item-name">🍔 Cheese Burger</div>
+            <div class="description">
+                Juicy burger with cheese, vegetables and sauces.
+            </div>
+            <span class="price">₹150</span>
+            <button class="order-btn">Order Now</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=800" alt="Sandwich">
+        <div class="card-content">
+            <div class="item-name">🥪 Veg Sandwich</div>
+            <div class="description">
+                Crispy grilled sandwich filled with fresh veggies.
+            </div>
+            <span class="price">₹120</span>
+            <button class="order-btn">Order Now</button>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

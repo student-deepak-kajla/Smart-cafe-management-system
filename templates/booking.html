@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Table Booking - Smart Cafe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.booking-card{
+    width:100%;
+    max-width:450px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+    font-size:32px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    color:white;
+    margin-bottom:8px;
+    font-size:14px;
+    font-weight:500;
+}
+
+input{
+    width:100%;
+    padding:12px 15px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#222,#444);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+button:hover{
+    background:linear-gradient(135deg,#ffcc70,#ff6b81);
+    color:#000;
+    transform:translateY(-2px);
+}
+
+.note{
+    text-align:center;
+    margin-top:15px;
+    color:white;
+    font-size:13px;
+    opacity:0.9;
+}
+
+.success{
+    margin-top:15px;
+    text-align:center;
+    color:#fff;
+    font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<div class="booking-card">
+
+    <h1>🍽️ Book a Table</h1>
+
+    <div class="input-group">
+        <label>Your Name</label>
+        <input id="name" type="text" placeholder="Enter your name">
+    </div>
+
+    <div class="input-group">
+        <label>Select Date</label>
+        <input id="date" type="date">
+    </div>
+
+    <div class="input-group">
+        <label>Select Time</label>
+        <input id="time" type="time">
+    </div>
+
+    <button onclick="book()">Reserve Table</button>
+
+    <div id="result" class="success"></div>
+
+    <p class="note">
+        Reserve your favorite table and enjoy the Smart Cafe experience ☕
+    </p>
+
+</div>
+
+<script>
+function book() {
+
+    const name = document.getElementById('name').value.trim();
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+
+    if(!name || !date || !time){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    fetch('/api/book', {
+        method:'POST',
+        headers:{
+            'Content-Type':'application/json'
+        },
+        body:JSON.stringify({
+            name:name,
+            date:date,
+            time:time
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('result').innerText =
+            data.message || "Table booked successfully!";
+    })
+    .catch(error => {
+        document.getElementById('result').innerText =
+            "Booking failed. Please try again.";
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Food - Smart Cafe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    padding:20px;
+}
+
+.order-card{
+    width:100%;
+    max-width:500px;
+    background:rgba(255,255,255,0.2);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:25px;
+    font-size:32px;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+label{
+    display:block;
+    color:white;
+    margin-bottom:8px;
+    font-size:14px;
+    font-weight:500;
+}
+
+input, select{
+    width:100%;
+    padding:12px 15px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,#222,#444);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:linear-gradient(135deg,#ffcc70,#ff6b81);
+    color:black;
+    transform:translateY(-2px);
+}
+
+.summary{
+    margin-top:20px;
+    background:rgba(255,255,255,0.3);
+    padding:15px;
+    border-radius:12px;
+    color:white;
+    display:none;
+}
+
+.message{
+    margin-top:15px;
+    text-align:center;
+    color:white;
+    font-weight:500;
+}
+</style>
+</head>
+
+<body>
+
+<div class="order-card">
+
+    <h1>🛒 Place Your Order</h1>
+
+    <div class="input-group">
+        <label>Your Name</label>
+        <input id="name" type="text" placeholder="Enter your name">
+    </div>
+
+    <div class="input-group">
+        <label>Select Item</label>
+        <select id="item">
+            <option value="">Choose an item</option>
+            <option value="Coffee">☕ Coffee - ₹100</option>
+            <option value="Burger">🍔 Burger - ₹150</option>
+            <option value="Sandwich">🥪 Sandwich - ₹120</option>
+        </select>
+    </div>
+
+    <div class="input-group">
+        <label>Quantity</label>
+        <input id="qty" type="number" min="1" value="1">
+    </div>
+
+    <button onclick="order()">Order Now</button>
+
+    <div id="summary" class="summary"></div>
+
+    <div id="message" class="message"></div>
+
+</div>
+
+<script>
+
+const prices = {
+    Coffee: 100,
+    Burger: 150,
+    Sandwich: 120
+};
+
+function order(){
+
+    const name = document.getElementById('name').value.trim();
+    const item = document.getElementById('item').value;
+    const qty = parseInt(document.getElementById('qty').value);
+
+    if(!name || !item || !qty){
+        alert("Please fill all fields.");
+        return;
+    }
+
+    const total = prices[item] * qty;
+
+    document.getElementById('summary').style.display = 'block';
+    document.getElementById('summary').innerHTML = `
+        <h3>Order Summary</h3>
+        <br>
+        Customer: ${name}<br>
+        Item: ${item}<br>
+        Quantity: ${qty}<br>
+        Total Amount: ₹${total}
+    `;
+
+    fetch('/api/order',{
+        method:'POST',
+        headers:{
+            'Content-Type':'application/json'
+        },
+        body:JSON.stringify({
+            name:name,
+            item:item,
+            quantity:qty
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('message').innerText =
+            data.message || "Order placed successfully!";
+    })
+    .catch(() => {
+        document.getElementById('message').innerText =
+            "Order submitted locally. Server unavailable.";
+    });
+}
+
+</script>
+
+</body>
+</html>
